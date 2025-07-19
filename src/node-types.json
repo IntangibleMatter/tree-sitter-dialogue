@@ -2,13 +2,18 @@
   {
     "type": "dialogue_line",
     "named": true,
+    "fields": {}
+  },
+  {
+    "type": "jump",
+    "named": true,
     "fields": {},
     "children": {
       "multiple": false,
       "required": true,
       "types": [
         {
-          "type": "newline",
+          "type": "identifier",
           "named": true
         }
       ]
@@ -26,13 +31,36 @@
         {
           "type": "dialogue_line",
           "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "title",
+          "named": true
         }
       ]
     }
   },
   {
-    "type": ":",
-    "named": false
+    "type": "title",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "identifier",
+    "named": true
   },
   {
     "type": "line",
@@ -43,7 +71,7 @@
     "named": false
   },
   {
-    "type": "newline",
-    "named": true
+    "type": "~",
+    "named": false
   }
 ]
