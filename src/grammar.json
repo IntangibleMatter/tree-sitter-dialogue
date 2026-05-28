@@ -18,17 +18,21 @@
       "value": "\\w+"
     },
     "title": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "~"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "identifier"
-        }
-      ]
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "~"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        ]
+      }
     },
     "jump": {
       "type": "SEQ",
@@ -52,36 +56,31 @@
       }
     },
     "dialogue_line": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "PATTERN",
-                "value": "\\w+?:"
-              },
-              "named": false,
-              "value": "name"
+      "type": "PREC",
+      "value": -1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "PATTERN",
+              "value": "\\w+?:"
             },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "PATTERN",
-                "value": ".*?\\n"
-              },
-              "named": false,
-              "value": "line"
-            }
-          ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_unnamed_dialogue_line"
-        }
-      ]
+            "named": false,
+            "value": "name"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "PATTERN",
+              "value": ".*?\\n"
+            },
+            "named": false,
+            "value": "line"
+          }
+        ]
+      }
     },
     "_set": {
       "type": "SEQ",
@@ -118,11 +117,11 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "dialogue_line"
+          "name": "title"
         },
         {
           "type": "SYMBOL",
-          "name": "title"
+          "name": "dialogue_line"
         },
         {
           "type": "SYMBOL",
