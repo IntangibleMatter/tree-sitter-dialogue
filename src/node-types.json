@@ -1,8 +1,159 @@
 [
   {
-    "type": "dialogue_line",
+    "type": "bbcode_tag",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "bbcode_tag_contents",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "bbcode_tag_contents",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bbcode_tag_value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "bbcode_tag_value",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "dialogue_choice",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "dedent",
+          "named": true
+        },
+        {
+          "type": "dialogue_choice",
+          "named": true
+        },
+        {
+          "type": "dialogue_choice_line",
+          "named": true
+        },
+        {
+          "type": "dialogue_line",
+          "named": true
+        },
+        {
+          "type": "indent",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "mutation",
+          "named": true
+        },
+        {
+          "type": "newline",
+          "named": true
+        },
+        {
+          "type": "title",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dialogue_choice_line",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "dialogue_line",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "newline",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dialogue_tag",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "dialogue_tag_contents",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dialogue_tag_contents",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "bbcode_tag_value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "identifier",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "inline_random_choice",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bbcode_tag",
+          "named": true
+        },
+        {
+          "type": "text",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "jump",
@@ -11,6 +162,52 @@
     "children": {
       "multiple": false,
       "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "line",
+    "named": false,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bbcode_tag",
+          "named": true
+        },
+        {
+          "type": "dialogue_tag",
+          "named": true
+        },
+        {
+          "type": "inline_random_choice",
+          "named": true
+        },
+        {
+          "type": "text",
+          "named": true
+        },
+        {
+          "type": "translation_id_tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "mutation",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
       "types": [
         {
           "type": "identifier",
@@ -29,11 +226,19 @@
       "required": false,
       "types": [
         {
+          "type": "dialogue_choice",
+          "named": true
+        },
+        {
           "type": "dialogue_line",
           "named": true
         },
         {
           "type": "jump",
+          "named": true
+        },
+        {
+          "type": "mutation",
           "named": true
         },
         {
@@ -59,15 +264,80 @@
     }
   },
   {
-    "type": "identifier",
-    "named": true
+    "type": "translation_id_tag",
+    "named": true,
+    "fields": {}
   },
   {
-    "type": "line",
+    "type": "$>",
     "named": false
   },
   {
+    "type": ",",
+    "named": false
+  },
+  {
+    "type": "-",
+    "named": false
+  },
+  {
+    "type": "/",
+    "named": false
+  },
+  {
+    "type": "=",
+    "named": false
+  },
+  {
+    "type": "ID:",
+    "named": false
+  },
+  {
+    "type": "[",
+    "named": false
+  },
+  {
+    "type": "[[",
+    "named": false
+  },
+  {
+    "type": "]",
+    "named": false
+  },
+  {
+    "type": "]]",
+    "named": false
+  },
+  {
+    "type": "dedent",
+    "named": true
+  },
+  {
+    "type": "indent",
+    "named": true
+  },
+  {
     "type": "name",
+    "named": false
+  },
+  {
+    "type": "newline",
+    "named": true
+  },
+  {
+    "type": "set",
+    "named": false
+  },
+  {
+    "type": "text",
+    "named": true
+  },
+  {
+    "type": "translation_id",
+    "named": false
+  },
+  {
+    "type": "|",
     "named": false
   },
   {
